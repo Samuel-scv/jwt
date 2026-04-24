@@ -18,9 +18,16 @@ model User{
   username String @unique
   email String @unique
   password String 
+  role UserRole @default(USER)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   games Game[]
+}
+
+enum UserRole {
+   ADMIN
+   USER
+   MODERADOR
 }
 
 model Category{
@@ -41,3 +48,4 @@ model Game{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+

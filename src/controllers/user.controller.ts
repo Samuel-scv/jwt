@@ -46,10 +46,25 @@ export async function login(req: Request, res: Response) {
 
     const token = jwt.sign(
         {
-            userId:user.id
+            userId:user.id,
+            role:user.role
         },
-        "algo",
+        "algo",//colocar no env
         {expiresIn:"1h"}
     )
      res.json({token})
 }
+
+export async function listUsers(req: Request, res: Response) {
+    try
+    {const users = await prisma.user.findMany({
+        select:{ username:true ,email:true }
+    })
+
+     res.status(200).json(users)}
+     catch{
+        res.status(400).json({error:"user não encontrados"})
+     } 
+    
+}
+
